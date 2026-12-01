@@ -245,7 +245,7 @@ To prevent optimistic bias from rule tuning, evaluation metrics in `tests/eval/r
 | **Milestone 1** | Python (`ast`) & Java (`javalang`) syntax pre-validators, Pydantic v2 schemas (`app/schemas.py`), 13-document OWASP Top 10:2025 & Clean Code KB (`kb/docs/`), idempotent ChromaDB ingestion (`113` chunks), local vector retriever. | `tests/test_parsers.py`, `tests/test_retriever.py` |
 | **Milestone 2** | `BaseAgent`, `CodeAnalysisAgent`, `SecurityAgent` (22 rules, taint tracking, Shannon entropy, CVSS scoring, cached RAG evidence), parallel `Orchestrator`, dark-blue Streamlit UI, Markdown/HTML report (`app/report.py`), M2 benchmark (`26 TP, F1=1.000`). | `tests/test_code_analysis.py`, `tests/test_security.py`, `tests/test_orchestrator.py`, `tests/evaluate.py` |
 | **Milestone 3** | `RemediationAgent` (two-tier verification), `PRSummaryAgent` (capped Code Health Score), offline RAG `ChatAssistant` (6-intent router & grounding guard), `ui_components.py`, 4-tab Streamlit developer portal & `AppTest` smoke suite. | `tests/test_remediation_and_pr_summary.py`, `tests/test_chat_assistant.py`, `tests/test_ui_components.py` |
-| **Milestone 4** | ReportLab/Matplotlib 7-section PDF generator, dev & blind held-out evaluation harnesses, Step 2c general AST/security detector fixes, automated regression gates, multi-dimensional health bar chart & floating chatbot shortcut, final report (`docs/project_report.md`), demo script (`docs/demo_script.md`), and Agile/QA trackers (`docs/progress/`). | `tests/test_report_generator.py`, `tests/test_eval_regression.py`, `docs/evaluation_criteria_mapping.md` |
+| **Milestone 4** | ReportLab/Matplotlib 7-section PDF generator, dev & blind held-out evaluation harnesses, Step 2c general AST/security detector fixes, automated regression gates, multi-dimensional health bar chart & floating chatbot shortcut, final report (`docs/project_report.md`), demo script (`docs/demo_script.md`), and Agile/QA trackers (`Agile_Docs_Progress/`). | `tests/test_report_generator.py`, `tests/test_eval_regression.py`, `docs/evaluation_criteria_mapping.md` |
 
 ---
 
@@ -356,6 +356,7 @@ python tests/evaluate.py
 Code Review and Security Analysis/
 ├── .streamlit/
 │   └── config.toml                     # Dark navy/blue Streamlit theme configuration
+├── Agile_Docs_Progress/                # Agile_Template, Defect_Tracker & Unit_Test_Plan spreadsheets
 ├── agents/                             # Multi-agent core implementations
 │   ├── base.py                         # BaseAgent contract and fault-tolerant logging
 │   ├── code_analysis.py                # Python AST & Java quality/complexity analyzer
@@ -387,8 +388,7 @@ Code Review and Security Analysis/
 │   ├── demo_script.md                  # Structured live presentation script
 │   ├── milestone2_results.md           # Milestone 2 benchmark report
 │   ├── notes.md                        # OWASP Top 10:2025 & security engineering handbook
-│   ├── demo_outputs/                   # Generated demo PDFs (py_small, py_medium, JavaComplex)
-│   └── progress/                       # Agile_Template, Defect_Tracker & Unit_Test_Plan spreadsheets
+│   └── demo_outputs/                   # Generated demo PDFs (py_small, py_medium, JavaComplex)
 ├── tests/                              # 128 pytest tests, benchmarks & sample fixtures
 │   ├── eval/                           # run_eval.py + empirical results markdown/JSON reports
 │   └── samples/                        # M2 planted, M4 dev & M4 blind held-out Python/Java files
